@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@500;700&display=swap');
+
+/* 1. CSS-переменные: бархатный занавес и огни маркизы */
+:root {
+  --color-primary: #4f46e5;
+  --color-bg: #e9eef5;
+  --color-surface: #ffffff;
+  --color-text: #16213a;
+  --radius: 14px;
+  --space: 24px;
+}
+body { font-family: 'Manrope', sans-serif; background: var(--color-bg); color: var(--color-text); }
+h1, h2, h3, .logo { font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 1.1; }
+.logo { color: var(--color-primary); }
+
+/* 4. Позиционирование: sticky (шапка), relative (карточка), absolute (значок) */
+.header { position: sticky; top: 0; z-index: 10; background: var(--color-bg); }
+.card { position: relative; overflow: hidden; background: var(--color-surface); border-radius: var(--radius); transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(22,33,58,.18); }
+.badge { position: absolute; top: 12px; right: 12px; z-index: 1; background: var(--color-primary); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+
+.panel { background: var(--color-surface); border-radius: var(--radius); padding: var(--space); }
+
+/* кнопки */
+.btn, .btn-ghost { display: inline-block; padding: 10px 18px; border-radius: var(--radius); font-weight: 700; font-size: 14px; transition: background .3s, transform .3s; }
+.btn { background: var(--color-primary); color: #fff; }
+.btn:hover { background: #4338ca; transform: translateY(-2px); }
+.btn-ghost { border: 1px solid var(--color-primary); color: var(--color-primary); }
+.btn-ghost:hover { background: rgba(79,70,229,.1); }
+
+/* 2. Анимации @keyframes: появление hero + пульсация кнопки + мигающие огни маркизы */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(79,70,229,.45); } 50% { box-shadow: 0 0 0 12px rgba(79,70,229,0); } }
+@keyframes bulbs { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.hero { position: relative; animation: fadeUp .8s ease-out; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+  background: radial-gradient(circle, var(--color-primary) 3px, transparent 4px) 0 0 / 28px 10px repeat-x;
+  animation: bulbs 1.6s ease-in-out infinite; }
+.btn-pulse { animation: pulse 2s infinite; }
+@media (prefers-reduced-motion: reduce) { .hero, .hero::after, .btn-pulse { animation: none; } }
+
+/* 3. Grid: сетка карточек */
+.cards { display: grid; grid-template-columns: 1fr; gap: var(--space); }
+
+/* 5. Адаптивность: 375 → 768 → 1280 (1 → 2 → 3 колонки) */
+@media (min-width: 768px)  { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1280px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+
+/* Поля форм: чётко видны на тёмном фоне, не зависят от Tailwind */
+:root { color-scheme: light; --color-field: #ffffff; --color-border: #9aa8bf; }
+.input { display: block; width: 100%; margin-top: 4px; padding: 10px 12px;
+  background: var(--color-field); color: var(--color-text);
+  border: 2px solid var(--color-border); border-radius: 10px; font: inherit;
+  transition: border-color .3s, box-shadow .3s, background .3s; }
+.input::placeholder { color: rgba(22,33,58,.5); }
+.input:hover { border-color: var(--color-primary); }
+.input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(79,70,229,.3); background: #f5f8ff; }
+.input:user-invalid { border-color: #f87171; }
+.input:-webkit-autofill { -webkit-text-fill-color: var(--color-text); box-shadow: 0 0 0 100px var(--color-field) inset; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-primary); }
+label { cursor: pointer; }
+a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.card, .panel { box-shadow: 0 2px 12px rgba(22,33,58,.08); }
